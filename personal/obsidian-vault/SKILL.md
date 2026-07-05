@@ -1,59 +1,21 @@
 ---
 name: obsidian-vault
-description: Search, create, and manage notes in the Obsidian vault with wikilinks and index notes. Use when user wants to find, create, or organize notes in Obsidian.
+description: Search, create, and manage notes in the user's Obsidian vault with wikilinks and index notes. Use to find, create, or organize Obsidian notes.
 ---
 
 # Obsidian Vault
 
-## Vault location
+**Vault location:** set once per machine in this file or in `AGENTS.md` (e.g. `/mnt/d/Obsidian Vault/AI Research/`). If unset, ask and offer to record it.
 
-`/mnt/d/Obsidian Vault/AI Research/`
+## Conventions
 
-Mostly flat at root level.
-
-## Naming conventions
-
-- **Index notes**: aggregate related topics (e.g., `Ralph Wiggum Index.md`, `Skills Index.md`, `RAG Index.md`)
-- **Title case** for all note names
-- No folders for organization - use links and index notes instead
-
-## Linking
-
-- Use Obsidian `[[wikilinks]]` syntax: `[[Note Title]]`
-- Notes link to dependencies/related notes at the bottom
-- Index notes are just lists of `[[wikilinks]]`
+- Mostly flat at root — organisation by links and **index notes** (`<Topic> Index.md`: just a list of `[[wikilinks]]`), never folders.
+- **Title Case** note names; `[[wikilinks]]` for all links; related/dependency links at the bottom of each note.
+- A note is a unit of learning — one idea, self-contained.
 
 ## Workflows
 
-### Search for notes
-
-```bash
-# Search by filename
-find "/mnt/d/Obsidian Vault/AI Research/" -name "*.md" | grep -i "keyword"
-
-# Search by content
-grep -rl "keyword" "/mnt/d/Obsidian Vault/AI Research/" --include="*.md"
-```
-
-Or use Grep/Glob tools directly on the vault path.
-
-### Create a new note
-
-1. Use **Title Case** for filename
-2. Write content as a unit of learning (per vault rules)
-3. Add `[[wikilinks]]` to related notes at the bottom
-4. If part of a numbered sequence, use the hierarchical numbering scheme
-
-### Find related notes
-
-Search for `[[Note Title]]` across the vault to find backlinks:
-
-```bash
-grep -rl "\\[\\[Note Title\\]\\]" "/mnt/d/Obsidian Vault/AI Research/"
-```
-
-### Find index notes
-
-```bash
-find "/mnt/d/Obsidian Vault/AI Research/" -name "*Index*"
-```
+- **Search**: by filename `find "$VAULT" -name "*.md" | grep -i keyword`; by content `grep -rl keyword "$VAULT" --include="*.md"`.
+- **Create**: Title Case filename → write the unit of learning → `[[wikilinks]]` to related notes at the bottom → add it to the relevant index note (create the index if a topic has 3+ notes and none exists).
+- **Backlinks**: `grep -rl "\[\[Note Title\]\]" "$VAULT"`.
+- **Find indexes**: `find "$VAULT" -name "*Index*"`.

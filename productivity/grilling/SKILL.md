@@ -1,12 +1,11 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan or design. Use when the user wants to stress-test a plan before building, or uses any 'grill' trigger phrases.
+description: Grill the user relentlessly about a plan or design. Use to stress-test a plan before building, or on any "grill" trigger phrase.
 ---
 
-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+Interview the user relentlessly about every aspect of the plan until shared understanding is reached. Walk each branch of the design tree, resolving dependencies between decisions one by one.
 
-Ask the questions one at a time, waiting for feedback on each question before continuing. Asking multiple questions at once is bewildering.
-
-If a question can be answered by exploring the codebase, explore the codebase instead.
-
-Do not enact the plan until I confirm we have reached a shared understanding.
+- One question at a time — wait for the answer before the next. Multiple questions at once bewilder.
+- Attach your recommended answer to every question.
+- If the codebase can answer a question, explore it instead of asking.
+- Do not enact the plan until the user confirms shared understanding.
